@@ -1,0 +1,51 @@
+Smart Budget Engine
+- Logs transactions, analytics for spending behavior, enforce budget rules, generates insights. 
+
+Core Models: 
+Accounts
+Transactions
+Budgets
+
+#Notes
+- No users collection, jwt data is source of truth. Referential integrity must be handled by application, not db like sql.
+- Derive balance at read time?
+- Open-ended string fields must be normalized on write, casing and whitespace. (Offer both pre-defined and user made?)
+
+Accounts:
+_id: ObjectId
+keycloak_sub: uuid
+name: str
+type: str
+balance: decimal
+currency: 'PHP' | 'USD'
+is_active: boolean
+created_at: datetime
+updated_at: datetime
+
+Transactions:
+_id: ObjectId
+keycloak_sub: uuid
+account: {
+    account_id: _id #reference to Accounts
+    name: str
+    type: str
+    currency: 'PHP' | 'USD'
+} #Hybrid reference and embedded to simulate need for separate collections but fast queries for specific fields.
+amount: decimal
+type: str
+category: str
+tags: list[str]
+notes: str
+date: datetime
+recurrence_frequency: daily | weekly | monthly | semi-annually | annually
+created_at: datetime
+
+Budgets
+_id: ObjectId
+keycloak_sub: uuid
+category: str
+limit: decimal
+period: daily | weekly | monthly | semi-annually | annually
+alerts: {threshold_pct: int, notify_on_exceed: bool}
+created_at: datetime
+updated_at: datetime

@@ -1,0 +1,13 @@
+services:
+  backend:
+    build: .
+    ports:
+    - "8000:8000"
+    volumes:
+      - .:/app
+      - venv:/app/.venv #Explodes if using bind mount for local dev instead of named volume
+    environment:
+      - ENV=development
+
+volumes:
+  venv_data:
