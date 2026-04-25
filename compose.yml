@@ -8,8 +8,29 @@ services:
       - venv_data:/app/.venv
     environment:
       - ENV=development
+      - MONGODB_URI=mongodb://mongo:27017
+      - MONGODB_DB_NAME=smart_budget
     working_dir: /app
     command: sh -c "uv sync && python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      
+
+  mongo:
+    image: mongo:latest
+    ports:
+    - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 300s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
 
 volumes:
   venv_data:
+  mongo_data:
