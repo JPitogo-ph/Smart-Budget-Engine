@@ -1,0 +1,36 @@
+from beanie import Document, PydanticObjectId
+from uuid import UUID
+from pydantic import Field, BaseModel, StringConstraints
+from decimal import Decimal
+from model_enums import Currency, RecurrenceFrequency
+from datetime import datetime, timezone
+from typing import Annotated
+
+class AccountEmbedded(BaseModel):
+    account_id: PydanticObjectId
+    name: str
+    type: str
+    currency: Currency
+
+Tag = Annotated[str,
+                StringConstraints(min_length=1, max_length=32)]
+
+class Transaction(Document):
+    keycloak_sub: UUID
+    account: AccountEmbedded
+    amount: Decimal = Field(ge=0.0)
+    type: str = Field(max_length=32)
+    category: str = Field(max_length=32)
+    tags: list[Tag] = Field(
+        default_factory=list,
+        max_length=10
+        )
+    notes: str | None = Field(default=None, max_length=128)
+    date: datetime = Field(default_factory=datetime.now) #TODO: Return YYYY/MM/DD in respones
+    recurrence_frequency: RecurrenceFrequency | None = Field(default=None)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+    class Settings:
+        name = "transactions"
+
+
