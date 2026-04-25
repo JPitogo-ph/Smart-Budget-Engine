@@ -1,13 +1,15 @@
 services:
   backend:
-    build: .
+    build: ./api-core
     ports:
     - "8000:8000"
     volumes:
-      - .:/app
-      - venv:/app/.venv #Explodes if using bind mount for local dev instead of named volume
+      - ./api-core:/app
+      - venv_data:/app/.venv
     environment:
       - ENV=development
+    working_dir: /app
+    command: sh -c "uv sync && python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000"
 
 volumes:
   venv_data:
