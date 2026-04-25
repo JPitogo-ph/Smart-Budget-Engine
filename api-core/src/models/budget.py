@@ -4,6 +4,7 @@ from model_enums import RecurrenceFrequency, Currency
 from datetime import datetime, timezone
 from beanie import Document
 from pydantic import Field, BaseModel
+import pymongo
 
 class Alert(BaseModel):
     threshold_pct: int = Field(ge=0, le=100)
@@ -21,3 +22,9 @@ class Budget(Document):
 
     class Settings:
         name = "budgets"
+        indexes = [
+            [
+                ("keycloak_sub", pymongo.ASCENDING),
+                ("category", pymongo.ASCENDING)
+            ]
+        ]

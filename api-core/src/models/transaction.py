@@ -5,6 +5,7 @@ from decimal import Decimal
 from model_enums import Currency, RecurrenceFrequency
 from datetime import datetime, timezone
 from typing import Annotated
+import pymongo
 
 class AccountEmbedded(BaseModel):
     account_id: PydanticObjectId
@@ -32,5 +33,18 @@ class Transaction(Document):
 
     class Settings:
         name = "transactions"
-
+        indexes = [
+            [
+                ("keycloak_sub", pymongo.ASCENDING),
+                ("date", pymongo.DESCENDING)
+            ],
+            [
+                ("keycloak_sub", pymongo.ASCENDING),
+                ("category", pymongo.ASCENDING)
+            ],
+            [
+                ("keycloak_sub", pymongo.ASCENDING),
+                ("account.account_id", pymongo.ASCENDING)
+            ]
+        ]
 

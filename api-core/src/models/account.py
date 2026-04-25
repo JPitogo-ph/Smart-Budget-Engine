@@ -1,11 +1,12 @@
-from beanie import Document
+from beanie import Document, Indexed
 from uuid import UUID
 from pydantic import Field
 from model_enums import Currency
 from datetime import datetime, timezone
+from typing import Annotated
 
 class Account(Document):
-    keycloak_sub: UUID
+    keycloak_sub: Annotated[UUID, Indexed(unique=True)]
     name: str = Field(max_length=64)
     type: str = Field(max_length=32)
     currency: Currency = Field(default=Currency.PHP)
@@ -13,5 +14,5 @@ class Account(Document):
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
-    class Settings:
+    class Settings():
         name = "accounts"
