@@ -32,6 +32,13 @@ class Transaction(Document):
     recurrence_frequency: RecurrenceFrequency | None = Field(default=None)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
+    @field_validator("amount", mode="before")
+    @classmethod
+    def convert_decimal128(cls, value):
+        if isinstance(value, Decimal128):
+            return value.to_decimal()
+        return value
+
     class Settings:
         name = "transactions"
         indexes = [
