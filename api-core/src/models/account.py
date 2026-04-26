@@ -1,7 +1,7 @@
 from beanie import Document, Indexed
 from uuid import UUID
 from pydantic import Field
-from model_enums import Currency
+from .model_enums import Currency
 from datetime import datetime, timezone
 from typing import Annotated
 

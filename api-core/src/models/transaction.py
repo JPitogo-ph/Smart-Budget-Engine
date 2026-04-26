@@ -1,8 +1,9 @@
 from beanie import Document, PydanticObjectId
 from uuid import UUID
-from pydantic import Field, BaseModel, StringConstraints
+from bson import Decimal128
+from pydantic import Field, BaseModel, StringConstraints, field_validator
 from decimal import Decimal
-from model_enums import Currency, RecurrenceFrequency
+from .model_enums import Currency, RecurrenceFrequency
 from datetime import datetime, timezone
 from typing import Annotated
 import pymongo

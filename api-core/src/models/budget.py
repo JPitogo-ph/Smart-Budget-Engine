@@ -1,6 +1,6 @@
 from uuid import UUID
 from decimal import Decimal
-from model_enums import RecurrenceFrequency, Currency
+from .model_enums import RecurrenceFrequency, Currency
 from datetime import datetime, timezone
 from beanie import Document
 from pydantic import Field, BaseModel
